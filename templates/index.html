@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Face Finder</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=2">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar"><a class="brand" href="/" aria-label="Face Finder home"><span class="brand-mark">◉</span><span>FACE FINDER</span></a><span class="status"><i></i> READY</span></header>
+    <section class="workspace">
+      <div class="heading"><span class="eyebrow">COMPUTER VISION</span><h1>Face detector</h1><p class="subtitle">Upload a photo to find faces.</p></div>
+      <form class="upload-card" method="post" enctype="multipart/form-data" id="upload-form">
+        <label class="dropzone" for="photo">
+          <span class="upload-icon">＋</span>
+          <span class="drop-title" id="file-name">Choose an image</span>
+          <span class="drop-meta">JPG · PNG · WEBP</span>
+        </label>
+        <input id="photo" name="photo" type="file" accept="image/*" required>
+        <button type="submit" class="detect-button"><span>Detect faces</span><span>↗</span></button>
+      </form>
+      {% if error %}<div class="error">{{ error }}</div>{% endif %}
+      {% if result %}
+      <section class="result-card">
+        <div class="result-top"><div><span class="eyebrow">RESULT</span><div class="count"><strong>{{ result.count }}</strong><span>faces found</span></div></div><span class="check">✓</span></div>
+        <div class="image-frame"><img src="{{ result.image_url }}" alt="Photo with detected faces outlined"></div>
+        <div class="image-info"><span>{{ result.dimensions }} px</span><span>{{ result.pixels }} pixels</span></div>
+      </section>
+      {% endif %}
+      <div class="error" id="client-error" hidden></div>
+    </section>
+    <footer><span>YUNET</span><span>LOCAL PROCESSING</span></footer>
+  </main>
+  <script>
+    const input = document.getElementById('photo');
+    input.addEventListener('change', () => {
+      document.getElementById('file-name').textContent = input.files[0]?.name || 'Choose an image';
+    });
+    document.getElementById('upload-form').addEventListener('submit', event => {
+      if (!input.files.length) {
+        event.preventDefault();
+        const message = document.getElementById('client-error');
+        message.textContent = 'Choose an image';
+        message.hidden = false;
+      }
+    });
+  </script>
+</body>
+</html>
+
